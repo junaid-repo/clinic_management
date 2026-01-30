@@ -1,0 +1,127 @@
+/* src/components/Layout.css */
+
+:root {
+    --topbar-height: 60px;
+    --sidebar-width: 260px;
+    --sidebar-width-collapsed: 80px;
+    --bottom-nav-height: 65px; /* Height of the mobile footer menu */
+}
+
+/* --- 1. MAIN SHELL --- */
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+}
+
+/* --- 2. TOPBAR --- */
+.layout-topbar {
+    flex: 0 0 var(--topbar-height);
+    z-index: 50;
+    width: 100%;
+    background-color: white;
+    border-bottom: 1px solid #eee;
+}
+
+/* --- 3. BODY (Container) --- */
+.layout-body {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+}
+
+/* --- 4. SIDEBAR (Desktop Default) --- */
+.layout-sidebar {
+    width: var(--sidebar-width);
+    height: 100%;
+    background: white;
+    border-right: 1px solid #eee;
+    z-index: 40;
+    transition: width 0.3s ease;
+    flex-shrink: 0;
+}
+
+.layout-sidebar.collapsed {
+    width: var(--sidebar-width-collapsed);
+}
+
+/* --- 5. MAIN CONTENT WRAPPER --- */
+.layout-main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9fafb;
+    overflow-y: auto;
+    overflow-x: hidden;
+    min-width: 0;
+    /* Add padding bottom on mobile so content isn't hidden behind nav */
+    padding-bottom: 0;
+}
+
+.layout-main-content {
+    flex: 1;
+}
+
+.layout-footer {
+    flex-shrink: 0;
+}
+
+/* Dark Mode Support */
+.dark .layout-topbar,
+.dark .layout-sidebar,
+.dark .layout-footer {
+    background-color: #1f2937; /* Gray-800 */
+    border-color: #374151; /* Gray-700 */
+}
+.dark .layout-main-wrapper {
+    background-color: #111827; /* Gray-900 */
+}
+
+
+/* =================================================================
+   📱 MOBILE OVERRIDES (Max-width: 1024px)
+   Transforms Sidebar into Bottom Icon Menu
+   ================================================================= */
+@media (max-width: 1024px) {
+
+    .layout-body {
+        flex-direction: column;
+    }
+
+    /* 1. Transform Sidebar to Bottom Bar */
+    .layout-sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: var(--bottom-nav-height); /* Fixed height */
+        width: 100vw;
+        border-right: none;
+        border-top: 1px solid #eee;
+        box-shadow: 0 -4px 20px rgba(0,0,0,0.05);
+        z-index: 1000; /* On top of everything */
+        padding: 0;
+
+        /* Reset desktop width styles */
+        width: 100% !important;
+    }
+
+    /* 2. Push content up so it doesn't get hidden behind the bar */
+    .layout-main-wrapper {
+        padding-bottom: var(--bottom-nav-height);
+    }
+
+    /* 3. Hide the Desktop Footer inside Sidebar (Help/Settings) to save space */
+    /* Or you can include them in the scroll if you prefer */
+    .sidebar-footer-section {
+        display: none !important;
+    }
+
+    /* 4. Hide Hamburger Button on Mobile (Since menu is always visible) */
+    .mobile-hide {
+        display: none !important;
+    }
+}

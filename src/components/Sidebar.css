@@ -1,0 +1,136 @@
+/* src/components/Sidebar.css */
+
+.sidebar-container {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px; /* Increased padding around the list */
+    gap: 8px;      /* Increased gap between items */
+    overflow-y: auto;
+}
+
+.sidebar-footer-section {
+    padding: 16px;
+    border-top: 1px solid #eee;
+}
+
+/* --- BUTTON STYLING (Base) --- */
+.nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 14px 20px; /* Increased internal padding for a "chunkier" feel */
+    border: none;
+    background: transparent;
+    color: #6b7280; /* Gray-500 */
+    border-radius: 14px; /* Slightly more rounded */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    text-align: left;
+}
+
+.nav-item:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+    transform: translateX(3px); /* Subtle hover effect */
+}
+
+.nav-item.active {
+    background-color: #eff6ff; /* Blue-50 */
+    color: #2563eb; /* Blue-600 */
+    box-shadow: 0 2px 5px rgba(37, 99, 235, 0.1); /* Subtle shadow for active item */
+}
+
+/* Icon size */
+.icon-wrapper {
+    font-size: 1.5rem; /* Increased from 1.25rem */
+    width: 32px;       /* Fixed width to ensure alignment */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Text Styling */
+.nav-label {
+    margin-left: 16px; /* More space between icon and text */
+    font-weight: 600;  /* Bolder text */
+    font-size: 1.05rem; /* Increased from 0.9rem */
+    white-space: nowrap;
+    transition: opacity 0.2s;
+    letter-spacing: 0.01em;
+}
+
+/* Desktop Collapsed State */
+.collapsed-hide {
+    display: none;
+}
+
+/* =========================================
+   📱 MOBILE OVERRIDES
+   ========================================= */
+@media (max-width: 1024px) {
+
+    .sidebar-container {
+        flex-direction: row;
+        width: 100%;
+    }
+
+    .sidebar-nav {
+        flex-direction: row;
+        padding: 0;
+        gap: 0;
+        justify-content: space-evenly; /* Spread evenly */
+        align-items: center;
+    }
+
+    .nav-item {
+        flex-direction: column;
+        justify-content: center;
+        padding: 0;
+        height: 100%;
+        border-radius: 0;
+        flex: 1;
+        color: #9ca3af; /* Lighter gray on mobile for inactive */
+    }
+
+    .nav-item:hover {
+        background-color: transparent;
+        transform: none;
+    }
+
+    .nav-item.active {
+        background-color: transparent;
+        color: #2563eb;
+        box-shadow: none;
+        position: relative;
+    }
+
+    /* Active Indicator Line (Top) */
+    .nav-item.active::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        background-color: #2563eb;
+        border-radius: 0 0 4px 4px;
+    }
+
+    .icon-wrapper {
+        font-size: 1.75rem; /* Even larger icons for mobile touch targets */
+        margin-bottom: 0;
+    }
+
+    /* Hide Text on Mobile */
+    .nav-label {
+        display: none;
+    }
+}
